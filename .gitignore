@@ -1,0 +1,13 @@
+# Claude Code internals
+.claude/
+backups/
+cache/
+sessions/
+projects/
+plugins/
+history.jsonl
+mcp-needs-auth-cache.json
+.last-cleanup
+
+# Node
+node_modules/

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 560px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .intro {
+      margin-bottom: 2rem;
+    }
+
+    .intro h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro p {
+      color: #6b7280;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    input, textarea {
+      padding: 0.625rem 0.875rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: #111827;
+      background: #f9fafb;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+      background: #ffffff;
+    }
+
+    input.invalid, textarea.invalid {
+      border-color: #ef4444;
+    }
+
+    input.invalid:focus, textarea.invalid:focus {
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.6;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #ef4444;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .submit-btn:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+
+    /* Success state */
+    .success {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .success.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+    }
+
+    .success h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .success p {
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .reset-btn {
+      margin-top: 1.25rem;
+      background: none;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .reset-btn:hover {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #f1f5f9; }
+
+      header {
+        background: #1e293b;
+        border-bottom-color: #334155;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      }
+
+      .intro p { color: #94a3b8; }
+
+      .form-card {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      label { color: #cbd5e1; }
+
+      input, textarea {
+        background: #0f172a;
+        border-color: #334155;
+        color: #f1f5f9;
+      }
+
+      input:focus, textarea:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(96,165,250,0.15);
+        background: #1e293b;
+      }
+
+      .submit-btn { background: #2563eb; }
+      .submit-btn:hover { background: #1d4ed8; }
+      .submit-btn:disabled { background: #1e3a5f; color: #60a5fa; }
+
+      .success-icon { background: #14532d; }
+
+      .success p { color: #94a3b8; }
+
+      .reset-btn {
+        border-color: #334155;
+        color: #64748b;
+      }
+
+      .reset-btn:hover {
+        background: #334155;
+        color: #f1f5f9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact</h1>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Get in touch</h2>
+      <p>Fill out the form below and I'll get back to you as soon as possible.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Jane Smith" />
+          <span class="field-error" id="name-error">Please enter your name.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="jane@example.com" />
+          <span class="field-error" id="email-error">Please enter a valid email address.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="What would you like to say?"></textarea>
+          <span class="field-error" id="message-error">Please enter a message.</span>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+
+      <div class="success" id="success">
+        <div class="success-icon">&#10003;</div>
+        <h3>Message sent!</h3>
+        <p>Thanks for reaching out. I'll be in touch soon.</p>
+        <button class="reset-btn" onclick="resetForm()">Send another message</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('contact-form');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+      let valid = true;
+
+      valid = validate(name, name.value.trim() !== '', 'name-error') && valid;
+      valid = validate(email, isValidEmail(email.value.trim()), 'email-error') && valid;
+      valid = validate(message, message.value.trim() !== '', 'message-error') && valid;
+
+      if (!valid) return;
+
+      const btn = form.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        document.getElementById('success').classList.add('visible');
+      }, 800);
+    });
+
+    function validate(input, condition, errorId) {
+      const error = document.getElementById(errorId);
+      if (condition) {
+        input.classList.remove('invalid');
+        error.classList.remove('visible');
+        return true;
+      } else {
+        input.classList.add('invalid');
+        error.classList.add('visible');
+        return false;
+      }
+    }
+
+    function isValidEmail(str) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
+    }
+
+    function resetForm() {
+      form.reset();
+      form.style.display = 'block';
+      form.querySelector('.submit-btn').disabled = false;
+      form.querySelector('.submit-btn').textContent = 'Send Message';
+      document.getElementById('success').classList.remove('visible');
+    }
+
+    ['name', 'email', 'message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById(id).classList.remove('invalid');
+        document.getElementById(`${id}-error`).classList.remove('visible');
+      });
+    });
+  </script>
+
+</body>
+</html>
